@@ -28,7 +28,7 @@ import sys
 import tempfile
 import zipfile
 
-FLAG_RE = re.compile(r"HLC\{[0-9a-f]{10}\}")
+FLAG_RE = re.compile(re.escape(os.environ.get("FLAG_PREFIX", "HLC")) + r"\{[0-9a-f]{10}\}")
 FILES = ["access.log", "auth.log", "filesystem_listing.txt"]
 
 
