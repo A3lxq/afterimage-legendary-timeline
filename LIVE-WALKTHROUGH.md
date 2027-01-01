@@ -55,14 +55,18 @@ grep -i sudo auth.log
 
 ```
 Flag 1-2  -- access.log: the recon request and the SQLi request
-Flag 3    -- filesystem_listing.txt: the webshell's filename/path
-Flag 4    -- access.log: the webshell cmd-exec token
-Flag 5    -- auth.log: the SSH brute-force burst's note
-Flag 6    -- auth.log: the successful login line
-Flag 7    -- filesystem_listing.txt: the persistence file's note
+Flag 3    -- access.log / filesystem_listing.txt: the webshell's
+             filename/path, embedded in both (the upload request and
+             the cache file's listing entry)
+Flag 4    -- filesystem_listing.txt: the note field on that same cache
+             file's listing entry
+Flag 5    -- access.log: the webshell cmd-exec token
+             (cache_<flag3>.php?cmd=whoami&tok=<flag5>)
+Flag 6    -- auth.log: the SSH brute-force burst's failed-password note
+Flag 7    -- auth.log: the successful ("Accepted password") login line
 Flag 8    -- auth.log: the sudo escalation line
-Flag 9-10 -- the final persistence key / cleanup note, cross-matched
-             against both the timestamp chain above
+Flag 9    -- auth.log: the new-SSH-key persistence note
+Flag 10   -- filesystem_listing.txt: the .crontab_bak note
 ```
 
 Every flag value above is `HLC{<10 hex chars>}`, independently
